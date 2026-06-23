@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= portfolio.full_name || portfolio.username %> — <%= portfolio.title || 'Developer Portfolio' %></title>
+    <meta name="description" content="<%= (portfolio.bio || '').slice(0, 160) %>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/themes/minimal/style.css">
+</head>
+<body>
+    <main class="page">
+
+        <header class="hero">
+            <% if (portfolio.avatar_url) { %>
+                <img class="avatar" src="<%= portfolio.avatar_url %>" alt="<%= portfolio.full_name %>">
+            <% } %>
+            <p class="eyebrow">Portfolio</p>
+            <h1 class="name"><%= portfolio.full_name || portfolio.username %></h1>
+            <p class="role"><%= portfolio.title || 'Software Developer' %></p>
+            <% if (portfolio.bio) { %>
+                <p class="bio"><%= portfolio.bio %></p>
+            <% } %>
+
+            <div class="social-row">
+                <% if (portfolio.github_url) { %><a href="<%= portfolio.github_url %>" target="_blank" rel="noopener">GitHub</a><% } %>
+                <% if (portfolio.linkedin_url) { %><a href="<%= portfolio.linkedin_url %>" target="_blank" rel="noopener">LinkedIn</a><% } %>
+                <% if (portfolio.twitter_url) { %><a href="<%= portfolio.twitter_url %>" target="_blank" rel="noopener">Twitter / X</a><% } %>
+                <% if (portfolio.website_url) { %><a href="<%= portfolio.website_url %>" target="_blank" rel="noopener">Website</a><% } %>
+                <% if (portfolio.email_public) { %><a href="mailto:<%= portfolio.email_public %>">Email</a><% } %>
+            </div>
+        </header>
+
+        <% if (projects.length > 0) { %>
+        <section class="section">
+            <h2 class="section-title">Selected Work</h2>
+            <div class="project-list">
+                <% projects.forEach(project => { %>
+                    <article class="project-row">
+                        <% if (project.image_url) { %>
+                            <img class="project-image" src="<%= project.image_url %>" alt="<%= project.title %>">
+                        <% } %>
+                        <div class="project-text">
+                            <h3 class="project-title"><%= project.title %></h3>
+                            <p class="project-desc"><%= project.description %></p>
+                            <% if (project.tech_stack) { %>
+                                <p class="tech-stack"><%= project.tech_stack %></p>
+                            <% } %>
+                            <div class="project-links">
+                                <% if (project.project_url) { %><a href="<%= project.project_url %>" target="_blank" rel="noopener">Visit site</a><% } %>
+                                <% if (project.github_url) { %><a href="<%= project.github_url %>" target="_blank" rel="noopener">View code</a><% } %>
+                            </div>
+                        </div>
+                    </article>
+                <% }) %>
+            </div>
+        </section>
+        <% } %>
+
+        <% if (Object.keys(skillsByCategory).length > 0) { %>
+        <section class="section">
+            <h2 class="section-title">Skills</h2>
+            <div class="skills-list">
+                <% for (const category in skillsByCategory) { %>
+                    <div class="skill-row">
+                        <span class="category-label"><%= category %></span>
+                        <span class="skill-names">
+                            <%= skillsByCategory[category].map(s => s.name).join(', ') %>
+                        </span>
+                    </div>
+                <% } %>
+            </div>
+        </section>
+        <% } %>
+
+        <footer class="footer">
+            <p>Built with Developer Portfolio CMS</p>
+        </footer>
+
+    </main>
+</body>
+</html>

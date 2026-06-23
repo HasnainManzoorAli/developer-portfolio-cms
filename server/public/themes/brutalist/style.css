@@ -1,0 +1,239 @@
+/* ============================================
+   BRUTALIST THEME — Raw, oversized, thick borders
+   Palette: stark white/black, single acid accent
+   ============================================ */
+
+:root {
+    --bg: #f4f3ee;
+    --ink: #0d0d0d;
+    --acid: #ffe600;
+    --border-w: 4px;
+    --font-display: 'Archivo Black', sans-serif;
+    --font-mono: 'Space Mono', monospace;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-mono);
+}
+
+.page {
+    max-width: 940px;
+    margin: 0 auto;
+    padding: 0 20px 60px;
+}
+
+.hero {
+    border-bottom: var(--border-w) solid var(--ink);
+    padding: 48px 0 32px;
+}
+
+.hero-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.kicker {
+    font-size: 13px;
+    letter-spacing: 0.05em;
+    margin: 0 0 12px;
+    font-weight: 700;
+}
+
+.name {
+    font-family: var(--font-display);
+    font-size: clamp(44px, 9vw, 88px);
+    line-height: 0.95;
+    margin: 0 0 12px;
+    text-transform: uppercase;
+}
+
+.role {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0;
+    background: var(--acid);
+    display: inline-block;
+    padding: 4px 10px;
+    border: 2px solid var(--ink);
+}
+
+.avatar {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border: var(--border-w) solid var(--ink);
+    flex-shrink: 0;
+}
+
+.bio {
+    font-size: 16px;
+    max-width: 640px;
+    margin: 28px 0 0;
+    line-height: 1.6;
+}
+
+.social-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+.social-row a {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink);
+    text-decoration: none;
+    border: 2px solid var(--ink);
+    padding: 7px 12px;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.social-row a:hover {
+    background: var(--ink);
+    color: var(--bg);
+}
+
+.section {
+    margin-top: 56px;
+}
+
+.section-title {
+    font-family: var(--font-display);
+    font-size: 32px;
+    margin: 0 0 28px;
+    text-transform: uppercase;
+}
+
+.projects-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.project-block {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    gap: 20px;
+    border-top: var(--border-w) solid var(--ink);
+    padding: 28px 0;
+}
+
+.project-block:last-child {
+    border-bottom: var(--border-w) solid var(--ink);
+}
+
+.project-number {
+    font-family: var(--font-display);
+    font-size: 40px;
+    color: var(--ink);
+    opacity: 0.18;
+    line-height: 1;
+}
+
+.project-image {
+    width: 100%;
+    max-height: 280px;
+    object-fit: cover;
+    border: 2px solid var(--ink);
+    margin-bottom: 16px;
+}
+
+.project-title {
+    font-family: var(--font-display);
+    font-size: 26px;
+    margin: 0 0 10px;
+    text-transform: uppercase;
+}
+
+.project-desc {
+    font-size: 14.5px;
+    line-height: 1.6;
+    margin: 0 0 14px;
+}
+
+.tech-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 16px;
+}
+
+.tech-pill {
+    font-size: 11px;
+    font-weight: 700;
+    background: var(--ink);
+    color: var(--bg);
+    padding: 4px 9px;
+}
+
+.project-links {
+    display: flex;
+    gap: 14px;
+}
+
+.project-links a {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 2px solid var(--acid);
+}
+
+.project-links a:hover {
+    background: var(--acid);
+}
+
+.skills-grid {
+    display: grid;
+    gap: 16px;
+}
+
+.skill-block {
+    border: 2px solid var(--ink);
+    padding: 16px 18px;
+}
+
+.category-label {
+    font-weight: 700;
+    font-size: 13px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.skill-tag {
+    font-size: 12px;
+    padding: 4px 10px;
+    background: var(--bg);
+    border: 2px solid var(--ink);
+}
+
+.footer {
+    margin-top: 64px;
+    border-top: var(--border-w) solid var(--ink);
+    padding-top: 20px;
+}
+
+.footer p {
+    font-size: 11px;
+    font-weight: 700;
+}
+
+@media (max-width: 600px) {
+    .project-block { grid-template-columns: 1fr; }
+    .project-number { display: none; }
+}

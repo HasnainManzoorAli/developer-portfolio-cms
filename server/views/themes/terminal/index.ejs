@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= portfolio.full_name || portfolio.username %> — <%= portfolio.title || 'Developer Portfolio' %></title>
+    <meta name="description" content="<%= (portfolio.bio || '').slice(0, 160) %>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/themes/terminal/style.css">
+</head>
+<body>
+    <div class="scanlines"></div>
+    <div class="grid-bg"></div>
+
+    <nav class="topbar">
+        <span class="prompt">guest@<%= portfolio.username %>:~$</span>
+        <span class="cursor-blink">_</span>
+    </nav>
+
+    <main class="terminal-window">
+
+        <header class="hero">
+            <div class="hero-tag">[ SYSTEM ONLINE ]</div>
+            <% if (portfolio.avatar_url) { %>
+                <img class="avatar" src="<%= portfolio.avatar_url %>" alt="<%= portfolio.full_name %>">
+            <% } %>
+            <h1 class="glitch-name"><%= portfolio.full_name || portfolio.username %></h1>
+            <h2 class="role-title">&gt; <%= portfolio.title || 'Software Developer' %></h2>
+            <% if (portfolio.bio) { %>
+                <p class="bio"><%= portfolio.bio %></p>
+            <% } %>
+
+            <div class="social-row">
+                <% if (portfolio.github_url) { %><a href="<%= portfolio.github_url %>" target="_blank" rel="noopener" class="social-link">[GITHUB]</a><% } %>
+                <% if (portfolio.linkedin_url) { %><a href="<%= portfolio.linkedin_url %>" target="_blank" rel="noopener" class="social-link">[LINKEDIN]</a><% } %>
+                <% if (portfolio.twitter_url) { %><a href="<%= portfolio.twitter_url %>" target="_blank" rel="noopener" class="social-link">[X/TWITTER]</a><% } %>
+                <% if (portfolio.website_url) { %><a href="<%= portfolio.website_url %>" target="_blank" rel="noopener" class="social-link">[WEBSITE]</a><% } %>
+                <% if (portfolio.email_public) { %><a href="mailto:<%= portfolio.email_public %>" class="social-link">[EMAIL]</a><% } %>
+            </div>
+        </header>
+
+        <% if (Object.keys(skillsByCategory).length > 0) { %>
+        <section class="section">
+            <h3 class="section-title">// SKILLS.LOG</h3>
+            <div class="skills-grid">
+                <% for (const category in skillsByCategory) { %>
+                    <div class="skill-category">
+                        <div class="category-label"><%= category %></div>
+                        <div class="skill-tags">
+                            <% skillsByCategory[category].forEach(skill => { %>
+                                <span class="skill-tag"><%= skill.name %></span>
+                            <% }) %>
+                        </div>
+                    </div>
+                <% } %>
+            </div>
+        </section>
+        <% } %>
+
+        <% if (projects.length > 0) { %>
+        <section class="section">
+            <h3 class="section-title">// PROJECTS.DIR</h3>
+            <div class="projects-grid">
+                <% projects.forEach((project, i) => { %>
+                    <div class="project-card">
+                        <div class="project-index">[<%= String(i + 1).padStart(2, '0') %>]</div>
+                        <% if (project.image_url) { %>
+                            <img class="project-image" src="<%= project.image_url %>" alt="<%= project.title %>">
+                        <% } %>
+                        <h4 class="project-title"><%= project.title %></h4>
+                        <p class="project-desc"><%= project.description %></p>
+                        <% if (project.tech_stack) { %>
+                            <div class="tech-stack">
+                                <% project.tech_stack.split(',').forEach(tech => { %>
+                                    <span class="tech-pill"><%= tech.trim() %></span>
+                                <% }) %>
+                            </div>
+                        <% } %>
+                        <div class="project-links">
+                            <% if (project.project_url) { %><a href="<%= project.project_url %>" target="_blank" rel="noopener">VIEW_LIVE →</a><% } %>
+                            <% if (project.github_url) { %><a href="<%= project.github_url %>" target="_blank" rel="noopener">SOURCE_CODE →</a><% } %>
+                        </div>
+                    </div>
+                <% }) %>
+            </div>
+        </section>
+        <% } %>
+
+        <footer class="footer">
+            <p>// END OF FILE — built with Developer Portfolio CMS</p>
+        </footer>
+
+    </main>
+</body>
+</html>
